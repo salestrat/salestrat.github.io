@@ -534,9 +534,9 @@ document.documentElement.classList.add('js');
 // Keep one concise, interactive conversation panel at the end of each page.
 (function () {
   var options = [
-    { label: 'Build', message: 'I am looking to build or relaunch a website or online store.' },
-    { label: 'Improve', message: 'I would like to improve my current website, store, or marketing.' },
-    { label: 'Explore', message: 'I am exploring what could help my business and would like to talk it through.' }
+    { label: 'Build', message: 'Build or relaunch a website or online store.' },
+    { label: 'Improve', message: 'Improve a website, store, or marketing.' },
+    { label: 'Explore', message: 'Explore what could help the business next.' }
   ];
   var panels = document.querySelectorAll('.cta-band, .post-cta');
   var panel = panels[panels.length - 1];
@@ -552,12 +552,12 @@ document.documentElement.classList.add('js');
     eyebrow.className = 'cta-eyebrow';
     if (heading) heading.parentNode.insertBefore(eyebrow, heading);
   }
-  if (eyebrow) eyebrow.textContent = isHomeContact ? 'A direct line to the person doing the work' : 'Start with a conversation';
-  if (heading) heading.textContent = isHomeContact ? 'Let’s make your digital presence work harder.' : 'Let’s find your next move.';
+  if (eyebrow) eyebrow.textContent = 'Start with a conversation';
+  if (heading) heading.textContent = isHomeContact ? 'Make your digital presence work harder.' : 'Find your next move.';
   if (description) {
     description.textContent = isHomeContact
-      ? 'Have a website to build, a store to improve, or a growth challenge to solve? Let’s talk.'
-      : 'Bring the challenge. We’ll figure out the next step together.';
+      ? 'Have a website to build, a store to improve, or a growth challenge to solve? Share what you need.'
+      : 'Share the challenge. SaleStrat can outline a practical next step.';
     description.classList.add('lede');
   }
 
@@ -619,9 +619,9 @@ document.documentElement.classList.add('js');
     return link;
   }
 
-  makeAction(isHomeContact ? 'Start a project' : 'Book a chat', 'Pick a time to talk.', 'https://calendly.com/info-salestrat/30min', 'booking', true,
+  makeAction('Book your Growth Check-up', 'Pick a time to talk.', 'https://calendly.com/info-salestrat/30min', 'booking', true,
     '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16h6"/>');
-  var email = makeAction('Email', 'Send a quick note.', 'mailto:info.salestrat@gmail.com', 'email', false,
+  var email = makeAction('Email SaleStrat', 'Send a quick note.', 'mailto:info.salestrat@gmail.com', 'email', false,
     '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>');
   var whatsapp = makeAction('WhatsApp', 'A quick chat.', 'https://wa.me/917757075336', 'whatsapp', true,
     '<path d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.1L4 20l1.4-4.1a8.2 8.2 0 1 1 14.8-4.3Z"/><path d="M9 9.1c.4 1.6 1.8 3.1 3.6 3.9l1.4-1 2.2 1.1-.3 1.8c-.1.6-.7 1-1.3.9-3.3-.5-6.7-3.8-7.2-7.1-.1-.6.3-1.2.9-1.3l1.8-.3 1.1 2.2-1 1.4"/>');
@@ -643,9 +643,9 @@ document.documentElement.classList.add('js');
       });
       prompt.querySelector('.cta-intent-status').textContent = 'Ready to discuss: ' + option.label + '.';
       var subject = 'A conversation with SaleStrat';
-      var body = 'Hello SaleStrat,\n\n' + option.message + '\n\n';
+      var body = 'Hello SaleStrat,\n\nBuilt to be found. Made to be bought.\n\n' + option.message + '\n\n';
       email.href = 'mailto:info.salestrat@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      whatsapp.href = 'https://wa.me/917757075336?text=' + encodeURIComponent('Hello SaleStrat! ' + option.message);
+      whatsapp.href = 'https://wa.me/917757075336?text=' + encodeURIComponent('Hello SaleStrat. Built to be found. Made to be bought. ' + option.message);
     });
     optionsContainer.appendChild(button);
   });
@@ -787,49 +787,6 @@ document.documentElement.classList.add('js');
   }, { passive: true });
 })();
 
-// Animate the existing homepage hero and add restrained pointer parallax.
-(function () {
-  var hero = document.querySelector('.home-hero');
-  if (!hero || !window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var gsap = window.gsap;
-  var timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  timeline.fromTo(hero.querySelector('.hero-tag'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.55 })
-    .fromTo(hero.querySelectorAll('.hero-heading-line'), { autoAlpha: 0, yPercent: 110 }, {
-      autoAlpha: 1,
-      yPercent: 0,
-      duration: 0.72,
-      stagger: 0.12
-    }, '-=0.25')
-    .fromTo(hero.querySelector('.home-hero .lede'), { autoAlpha: 0, y: 15 }, { autoAlpha: 1, y: 0, duration: 0.52 }, '-=0.32')
-    .fromTo(hero.querySelectorAll('.hero-cta .btn'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.42, stagger: 0.08 }, '-=0.26')
-    .fromTo(hero.querySelector('.hero-brand-visual'), { autoAlpha: 0, y: 22, rotateY: 4 }, {
-      autoAlpha: 1,
-      y: 0,
-      rotateY: 0,
-      duration: 0.8
-    }, '-=0.58');
-  gsap.fromTo(hero.querySelectorAll('.hero-geometry-node'), { scale: 0.4, autoAlpha: 0 }, {
-    scale: 1,
-    autoAlpha: 0.7,
-    duration: 0.8,
-    stagger: 0.16,
-    delay: 0.65,
-    ease: 'back.out(1.7)'
-  });
-
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var visual = hero.querySelector('.hero-brand-visual');
-    var moveX = gsap.quickTo(visual, 'x', { duration: 0.65, ease: 'power2.out' });
-    var moveY = gsap.quickTo(visual, 'y', { duration: 0.65, ease: 'power2.out' });
-    hero.addEventListener('pointermove', function (event) {
-      var bounds = hero.getBoundingClientRect();
-      moveX(((event.clientX - bounds.left) / bounds.width - 0.5) * 9);
-      moveY(((event.clientY - bounds.top) / bounds.height - 0.5) * 7);
-    }, { passive: true });
-    hero.addEventListener('pointerleave', function () { moveX(0); moveY(0); });
-  }
-})();
-
 // Shared accessibility, theme, scroll-spy, and page-navigation controls.
 (function () {
   var root = document.documentElement;
@@ -839,6 +796,32 @@ document.documentElement.classList.add('js');
   var menu = nav && nav.querySelector('.nav-links');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  if (menu) {
+    var navIcons = {
+      services: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3m-3 3h7"/>',
+      work: '<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/>',
+      ecomnomics: '<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/>',
+      insights: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8m-8 4h8"/>',
+      about: '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+      contact: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>'
+    };
+    menu.querySelectorAll(':scope > a:not(.nav-cta), .nav-service-menu > a').forEach(function (link) {
+      var label = link.textContent.trim().toLowerCase();
+      var key = label.indexOf('service') !== -1 ? 'services'
+        : label.indexOf('work') !== -1 ? 'work'
+        : label.indexOf('ecomnomics') !== -1 ? 'ecomnomics'
+        : label.indexOf('insight') !== -1 ? 'insights'
+        : label.indexOf('about') !== -1 ? 'about'
+        : label.indexOf('contact') !== -1 ? 'contact'
+        : '';
+      if (!key || !navIcons[key]) return;
+      var icon = document.createElement('span');
+      icon.className = 'nav-link-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' + navIcons[key] + '</svg>';
+      link.insertBefore(icon, link.firstChild);
+    });
+  }
   var themePreference = root.getAttribute('data-theme-source') === 'system'
     ? null
     : root.getAttribute('data-theme');
@@ -862,13 +845,14 @@ document.documentElement.classList.add('js');
 
   if (!themePreference) themePreference = readThemePreference();
   if (themePreference !== 'light' && themePreference !== 'dark') {
-    themePreference = 'light';
-    root.setAttribute('data-theme', 'light');
+    themePreference = null;
+    root.setAttribute('data-theme-source', 'system');
+    root.setAttribute('data-theme', themeMedia.matches ? 'dark' : 'light');
   }
   function resolvedTheme() {
     return themePreference === 'light' || themePreference === 'dark'
       ? themePreference
-      : 'light';
+      : (themeMedia.matches ? 'dark' : 'light');
   }
 
   var themeButton;
@@ -878,8 +862,9 @@ document.documentElement.classList.add('js');
     var nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
     themeButton.setAttribute('aria-label', 'Switch to ' + nextTheme + ' mode');
     themeButton.setAttribute('title', 'Switch to ' + nextTheme + ' mode');
-    themeButton.querySelector('.theme-toggle-icon').textContent = activeTheme === 'dark' ? '☼' : '☾';
-    themeButton.querySelector('.theme-toggle-label').textContent = activeTheme === 'dark' ? 'Dark' : 'Light';
+    themeButton.innerHTML = activeTheme === 'dark'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>';
   }
 
   function setTheme(theme, persist) {
@@ -897,7 +882,7 @@ document.documentElement.classList.add('js');
     themeButton.type = 'button';
     themeButton.className = 'theme-toggle';
     themeButton.setAttribute('aria-label', 'Change color theme');
-    themeButton.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true"></span><span class="theme-toggle-label"></span>';
+    themeButton.innerHTML = '';
     if (menuButton) navRow.insertBefore(themeButton, menuButton);
     else navRow.appendChild(themeButton);
     updateThemeButton();
@@ -929,24 +914,24 @@ document.documentElement.classList.add('js');
   }
 
   if (menuButton && menu) {
-    var menuIconPath = menuButton.querySelector('svg path');
-    var menuIconDefault = menuIconPath && menuIconPath.getAttribute('d');
+    var submenuButton = menu.querySelector('.nav-submenu-toggle');
+    var serviceMenu = menu.querySelector('.nav-service-menu');
 
     function updateMenuButton(open) {
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      if (menuIconPath) {
-        menuIconPath.setAttribute('d', open ? 'M5 5l14 14M19 5 5 19' : menuIconDefault);
-      }
+      menuButton.innerHTML = open
+        ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>'
+        : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
     }
 
     function setMenuOpen(open, restoreFocus, focusFirst) {
       menu.classList.toggle('open', open);
       updateMenuButton(open);
-      menu.inert = !open && window.matchMedia('(max-width: 1080px)').matches;
+      menu.inert = !open && window.matchMedia('(max-width: 980px)').matches;
       menu.setAttribute('aria-hidden', String(menu.inert));
-      document.body.classList.toggle('mobile-menu-open', open && window.matchMedia('(max-width: 1080px)').matches);
-      root.classList.toggle('mobile-menu-open', open && window.matchMedia('(max-width: 1080px)').matches);
+      document.body.classList.toggle('mobile-menu-open', open && window.matchMedia('(max-width: 980px)').matches);
+      root.classList.toggle('mobile-menu-open', open && window.matchMedia('(max-width: 980px)').matches);
       if (open && focusFirst) {
         var firstLink = menu.querySelector('a');
         if (firstLink) firstLink.focus();
@@ -956,7 +941,7 @@ document.documentElement.classList.add('js');
     }
 
     function syncMenuState() {
-      var isMobile = window.matchMedia('(max-width: 1080px)').matches;
+      var isMobile = window.matchMedia('(max-width: 980px)').matches;
       if (!isMobile) {
         menu.classList.remove('open');
         menu.inert = false;
@@ -982,6 +967,50 @@ document.documentElement.classList.add('js');
         setMenuOpen(false, false);
       });
     });
+    if (submenuButton && serviceMenu) {
+      submenuButton.addEventListener('click', function () {
+        var isOpen = serviceMenu.classList.toggle('is-open');
+        submenuButton.setAttribute('aria-expanded', String(isOpen));
+        submenuButton.setAttribute('aria-label', isOpen ? 'Hide service links' : 'Show service links');
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && serviceMenu.classList.contains('is-open')) {
+          serviceMenu.classList.remove('is-open');
+          submenuButton.setAttribute('aria-expanded', 'false');
+          submenuButton.setAttribute('aria-label', 'Show service links');
+          submenuButton.focus();
+        }
+      });
+    }
+
+    var currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    menu.querySelectorAll('a[href]').forEach(function (link) {
+      var linkUrl = new URL(link.href, window.location.href);
+      var sectionId = linkUrl.hash.slice(1);
+      if (linkUrl.pathname.replace(/\/+$/, '') === currentPath && !sectionId) {
+        link.setAttribute('aria-current', 'page');
+      }
+      if (sectionId && linkUrl.pathname.replace(/\/+$/, '') === currentPath) {
+        var section = document.getElementById(sectionId);
+        if (section) {
+          if ('IntersectionObserver' in window) {
+            var navSectionObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+                else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current');
+              });
+            }, { rootMargin: '-24% 0px -64% 0px' });
+            navSectionObserver.observe(section);
+          }
+        }
+      }
+    });
+
+    function updateNavDensity() {
+      nav.classList.toggle('nav-compact', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', updateNavDensity, { passive: true });
+    updateNavDensity();
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && menu.classList.contains('open')) {
         setMenuOpen(false, true);
@@ -993,14 +1022,26 @@ document.documentElement.classList.add('js');
     window.addEventListener('resize', syncMenuState);
   }
 
+  function ensureMobileContactBar() {
+    if (document.querySelector('.mobile-contact-bar')) return;
+    var mobileContactBar = document.createElement('div');
+    mobileContactBar.className = 'mobile-contact-bar';
+    mobileContactBar.setAttribute('aria-label', 'Quick contact');
+    mobileContactBar.innerHTML = '<a href="https://calendly.com/info-salestrat/30min" target="_blank" rel="noopener">Book a call</a><a href="https://wa.me/917757075336" target="_blank" rel="noopener">WhatsApp</a>';
+    document.body.appendChild(mobileContactBar);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensureMobileContactBar, { once: true });
+  } else {
+    ensureMobileContactBar();
+  }
+
   var mobileCarouselQueries = [
     { selector: '.journey-grid', label: 'Growth journey' },
     { selector: '.home-platform-grid', label: 'Supported platforms' },
     { selector: '.path-grid', label: 'Ways SaleStrat can help' },
-    { selector: '.vision-grid', label: 'SaleStrat principles' },
     { selector: '.client-work-grid', label: 'Client work examples' },
     { selector: '.package-grid', label: 'Growth packages' },
-    { selector: '.feature-grid', label: 'Service features' },
     { selector: '.approach-grid', label: 'Working approach' }
   ];
   var carouselMedia = window.matchMedia('(max-width: 760px)');
@@ -1175,6 +1216,184 @@ document.documentElement.classList.add('js');
       });
     }, { threshold: 0.65 });
     countObserver.observe(counter);
+  });
+})();
+
+(function () {
+  var body = document.body;
+  var route = window.location.pathname.toLowerCase();
+  var serviceLine = '';
+
+  if (route.indexOf('/services/design-build.html') !== -1 || /shopify-(vs-woocommerce|store-setup)/.test(route)) {
+    serviceLine = 'design-build';
+  } else if (route.indexOf('/services/manage-grow.html') !== -1 || /amazon-listing|meta-ads|abandoned-cart/.test(route)) {
+    serviceLine = 'manage-grow';
+  } else if (route.indexOf('salestratxai') !== -1 || route.indexOf('ai-sales-') !== -1) {
+    serviceLine = 'xai';
+  } else if (route.indexOf('ecomnomics') !== -1) {
+    serviceLine = 'ecomnomics';
+  }
+
+  if (serviceLine) body.setAttribute('data-service-line', serviceLine);
+  document.querySelectorAll('.service-build-section').forEach(function (section) {
+    section.setAttribute('data-service-line', 'design-build');
+  });
+  document.querySelectorAll('.service-grow-section').forEach(function (section) {
+    section.setAttribute('data-service-line', 'manage-grow');
+  });
+
+  var serviceIcons = {
+    'design-build': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3m-3 3h7"/></svg>',
+    'manage-grow': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/><path d="M16 6h5v5"/></svg>',
+    xai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>',
+    ecomnomics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/><path d="M2 20h20"/></svg>',
+    general: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg>'
+  };
+  var featureIcons = [
+    { pattern: /seo|search|google business/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h5m-2.5-2.5v5"/></svg>' },
+    { pattern: /report|measure|performance|analytics/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/><path d="M2 20h20"/></svg>' },
+    { pattern: /mobile|speed|phone/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/></svg>' },
+    { pattern: /meta ads|campaign|advertis/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 11 18-5-5 16-4-7-9-4Z"/><path d="m12 15 5-6"/></svg>' },
+    { pattern: /automation|follow-up|whatsapp/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 9.5c.4 1.4 1.3 2.5 2.7 3.3l1.2-.9 1.4.7"/></svg>' },
+    { pattern: /marketplace|amazon|flipkart|inventory|order flow/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>' },
+    { pattern: /product|catalog|store setup/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5m-18 5 9 5 9-5"/></svg>' },
+    { pattern: /content|copy|messaging/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>' },
+    { pattern: /website|design|shopify|woocommerce|ui\/ux/i, svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3m-3 3h7"/></svg>' }
+  ];
+
+  document.querySelectorAll('.feature-card').forEach(function (card) {
+    var heading = card.querySelector('h2, h3, h4');
+    if (!heading || card.querySelector('.feature-icon-badge')) return;
+    var title = heading.textContent || '';
+    var match = featureIcons.find(function (entry) { return entry.pattern.test(title); });
+    var badge = document.createElement('span');
+    badge.className = 'feature-icon-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.innerHTML = match ? match.svg : serviceIcons.general;
+    heading.parentNode.insertBefore(badge, heading);
+  });
+
+  document.querySelectorAll('.service-offer-card, .service-path-card, .home-service-grid > *').forEach(function (card) {
+    var link = card.matches('a') ? card : card.querySelector('a[href]');
+    var text = ((link && link.getAttribute('href')) || '') + ' ' + (card.textContent || '');
+    if (/design-build|build & grow|website|shopify|woocommerce/i.test(text)) {
+      card.setAttribute('data-service-line', 'design-build');
+    } else if (/manage-grow|manage & grow|marketplace|meta ads|amazon|flipkart/i.test(text)) {
+      card.setAttribute('data-service-line', 'manage-grow');
+    } else if (/salestratxai|ai-assisted/i.test(text)) {
+      card.setAttribute('data-service-line', 'xai');
+    } else if (/ecomnomics/i.test(text)) {
+      card.setAttribute('data-service-line', 'ecomnomics');
+    }
+  });
+
+  var navLogo = document.querySelector('.site-nav .nav-brand img');
+  var logoSource = navLogo ? navLogo.getAttribute('src') || '' : '';
+  var slash = logoSource.lastIndexOf('/');
+  var mediaPrefix = (slash === -1 ? '' : logoSource.slice(0, slash + 1)) + 'media/';
+  var platformLogos = [
+    { file: 'platform-shopify.svg', name: 'Shopify', className: 'logo-shopify' },
+    { file: 'platform-woocommerce.svg', name: 'WooCommerce', className: 'logo-woocommerce' },
+    { file: 'brand-wordpress.svg', name: 'WordPress', className: 'logo-wordpress' },
+    { file: 'platform-amazon.svg', name: 'Amazon', className: 'logo-amazon' },
+    { file: 'platform-flipkart.png', name: 'Flipkart', className: 'logo-flipkart' },
+    { file: 'brand-meta.svg', name: 'Meta', className: 'logo-meta' },
+    { file: 'brand-google.svg', name: 'Google', className: 'logo-google' },
+    { file: 'brand-whatsapp.svg', name: 'WhatsApp', className: 'logo-whatsapp' }
+  ];
+
+  var homeLogoRow = document.querySelector('.home-platform-row');
+  if (homeLogoRow && !homeLogoRow.querySelector('img[src*="brand-whatsapp"]')) {
+    var whatsappLogo = document.createElement('img');
+    whatsappLogo.src = mediaPrefix + 'brand-whatsapp.svg';
+    whatsappLogo.alt = 'WhatsApp';
+    whatsappLogo.loading = 'lazy';
+    whatsappLogo.decoding = 'async';
+    homeLogoRow.appendChild(whatsappLogo);
+  }
+
+  var platformSection = Array.prototype.slice.call(document.querySelectorAll('section')).find(function (section) {
+    var label = section.querySelector('.folio');
+    return label && /platforms and channels/i.test(label.textContent || '');
+  });
+  if (platformSection && !platformSection.querySelector('.platform-logo-strip')) {
+    var logoStrip = document.createElement('div');
+    logoStrip.className = 'platform-logo-strip';
+    logoStrip.setAttribute('role', 'group');
+    logoStrip.setAttribute('aria-label', 'Platforms and channels');
+    platformLogos.forEach(function (entry) {
+      var item = document.createElement('span');
+      item.className = 'platform-logo-tile ' + entry.className;
+      var image = document.createElement('img');
+      image.src = mediaPrefix + entry.file;
+      image.alt = entry.name;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      item.appendChild(image);
+      logoStrip.appendChild(item);
+    });
+    var lede = platformSection.querySelector('.lede');
+    if (lede) lede.insertAdjacentElement('afterend', logoStrip);
+    else platformSection.querySelector('.container').appendChild(logoStrip);
+  }
+
+  if (!body.classList.contains('home-page')) {
+    var pageHeading = document.querySelector('.hero:not(.home-hero) h1, .post-header h1, main h1');
+    if (pageHeading) {
+      var headingParent = pageHeading.parentElement;
+      var kicker = headingParent.querySelector('.kicker, .folio, .post-category, .article-category');
+      var insertionPoint = kicker || pageHeading;
+      if (!headingParent.querySelector('.page-breadcrumb')) {
+        var breadcrumb = document.createElement('nav');
+        breadcrumb.className = 'page-breadcrumb';
+        breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+        var homeLink = document.createElement('a');
+        homeLink.href = /\/(?:blog|services)\//.test(route) ? '../index.html' : 'index.html';
+        homeLink.textContent = 'Home';
+        var separator = document.createElement('span');
+        separator.setAttribute('aria-hidden', 'true');
+        separator.textContent = '/';
+        var current = document.createElement('span');
+        current.setAttribute('aria-current', 'page');
+        current.textContent = (pageHeading.innerText || pageHeading.textContent).replace(/\s+/g, ' ').trim();
+        breadcrumb.appendChild(homeLink);
+        breadcrumb.appendChild(separator);
+        breadcrumb.appendChild(current);
+        headingParent.insertBefore(breadcrumb, insertionPoint);
+      }
+      if (!headingParent.querySelector('.page-hero-mark')) {
+        var mark = document.createElement('span');
+        mark.className = 'page-hero-mark';
+        mark.setAttribute('aria-hidden', 'true');
+        mark.innerHTML = serviceIcons[serviceLine] || serviceIcons.general;
+        headingParent.insertBefore(mark, insertionPoint);
+      }
+    }
+  }
+
+  var footer = document.querySelector('.site-footer, footer');
+  if (footer && !document.querySelector('.site-cta-band')) {
+    var cta = document.createElement('section');
+    cta.className = 'site-cta-band reveal';
+    cta.setAttribute('aria-labelledby', 'site-cta-title');
+    cta.innerHTML = '<div class="container"><div class="site-cta-panel"><div class="site-cta-copy"><span class="cta-eyebrow">The next step</span><h2 id="site-cta-title">Ready to improve your store?</h2><p>Share what you sell and where customers get stuck. SaleStrat can review the key store journey and suggest practical next steps for the Growth Blueprint.</p></div><a class="btn btn-primary" href="mailto:info.salestrat@gmail.com?subject=Growth%20Check-up">Book your Growth Check-up <span aria-hidden="true">→</span></a></div></div>';
+    footer.parentNode.insertBefore(cta, footer);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      cta.classList.add('visible');
+    } else {
+      var ctaObserver = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        cta.classList.add('visible');
+        ctaObserver.disconnect();
+      }, { threshold: 0.12 });
+      ctaObserver.observe(cta);
+    }
+  }
+
+  document.querySelectorAll('img:not([loading])').forEach(function (image) {
+    if (image.getBoundingClientRect().top < window.innerHeight) return;
+    image.loading = 'lazy';
+    image.decoding = 'async';
   });
 })();
 
@@ -1730,5 +1949,129 @@ document.documentElement.classList.add('js');
         detail.textContent = step.getAttribute('data-ai-workflow-copy');
       });
     });
+  });
+})();
+
+(function () {
+  var section = document.querySelector('.home-page #faq');
+  if (!section) return;
+
+  var items = Array.prototype.slice.call(section.querySelectorAll('.faq-item'));
+  function setOpen(item, open) {
+    var button = item.querySelector('.faq-question');
+    var answer = item.querySelector('.faq-answer');
+    item.classList.toggle('is-open', open);
+    if (button) button.setAttribute('aria-expanded', String(open));
+    if (answer) answer.setAttribute('aria-hidden', String(!open));
+  }
+
+  var initiallyOpen = items.find(function (item) { return item.classList.contains('is-open'); }) || items[0];
+  items.forEach(function (item) {
+    setOpen(item, item === initiallyOpen);
+    var button = item.querySelector('.faq-question');
+    if (!button) return;
+    button.addEventListener('click', function () {
+      var shouldOpen = !item.classList.contains('is-open');
+      items.forEach(function (other) { setOpen(other, other === item && shouldOpen); });
+    });
+  });
+
+  var grid = section.querySelector('.home-faq-contact-grid');
+  var list = section.querySelector('.home-faq-list');
+  if (!grid || !list) return;
+  grid.classList.add('faq-reveal-ready');
+  list.classList.add('faq-reveal-ready');
+
+  function reveal() {
+    grid.classList.add('is-revealed');
+    list.classList.add('is-revealed');
+  }
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    reveal();
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+    reveal();
+    observer.disconnect();
+  }, { threshold: 0.12 });
+  observer.observe(section);
+})();
+
+(function () {
+  var footerMailIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+  var footerCalendarIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>';
+
+  document.querySelectorAll('.site-footer-premium').forEach(function (footer) {
+    var brand = footer.querySelector('.footer-brand');
+    var connect = footer.querySelector('.footer-connect');
+    var logo = brand && brand.querySelector('.footer-logo img');
+    var logoPath = logo ? logo.getAttribute('src') || '' : '';
+    var logoSlash = logoPath.lastIndexOf('/');
+    var mediaPrefix = logoSlash >= 0 ? logoPath.slice(0, logoSlash + 1) : '';
+    var whatsappIconPath = mediaPrefix + 'media/brand-whatsapp.svg';
+
+    footer.querySelectorAll('.footer-bottom a').forEach(function (link) {
+      if (/^Back to top\b/i.test(link.textContent.trim())) {
+        link.classList.add('footer-back-to-top-link');
+      }
+    });
+
+    if (connect) {
+      connect.querySelectorAll('a[href]').forEach(function (link) {
+        if (link.querySelector('.footer-link-icon')) return;
+        var href = link.getAttribute('href') || '';
+        var icon = document.createElement('span');
+        icon.className = 'footer-link-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        if (href.indexOf('mailto:') === 0) {
+          icon.innerHTML = footerMailIcon;
+        } else if (href.indexOf('wa.me') !== -1) {
+          var whatsappImage = document.createElement('img');
+          whatsappImage.src = whatsappIconPath;
+          whatsappImage.alt = '';
+          icon.appendChild(whatsappImage);
+        } else if (href.indexOf('calendly.com') !== -1) {
+          icon.innerHTML = footerCalendarIcon;
+        } else {
+          return;
+        }
+        link.insertBefore(icon, link.firstChild);
+      });
+    }
+
+    if (!brand || !connect || brand.querySelector('.footer-social-links')) return;
+    var emailLink = connect.querySelector('a[href^="mailto:"]');
+    var whatsappLink = connect.querySelector('a[href*="wa.me"]');
+    if (!emailLink && !whatsappLink) return;
+
+    var socialLinks = document.createElement('div');
+    socialLinks.className = 'footer-social-links';
+    socialLinks.setAttribute('role', 'group');
+    socialLinks.setAttribute('aria-label', 'Contact links');
+    [
+      { source: whatsappLink, label: 'WhatsApp SaleStrat', title: 'WhatsApp', kind: 'whatsapp' },
+      { source: emailLink, label: 'Email SaleStrat', title: 'Email', kind: 'email' }
+    ].forEach(function (entry) {
+      if (!entry.source) return;
+      var link = document.createElement('a');
+      link.className = 'footer-social-link';
+      link.href = entry.source.href;
+      link.setAttribute('aria-label', entry.label);
+      link.title = entry.title;
+      if (entry.source.target) link.target = entry.source.target;
+      if (entry.source.rel) link.rel = entry.source.rel;
+      if (entry.kind === 'whatsapp') {
+        var image = document.createElement('img');
+        image.src = whatsappIconPath;
+        image.alt = '';
+        image.setAttribute('aria-hidden', 'true');
+        link.appendChild(image);
+      } else {
+        link.innerHTML = footerMailIcon;
+      }
+      socialLinks.appendChild(link);
+    });
+    brand.appendChild(socialLinks);
   });
 })();

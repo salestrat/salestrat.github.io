@@ -37,9 +37,9 @@
 
   var KB = [
     { patterns: /^(hi|hello|hey|greetings|what's up|sup|how are you|howdy)[\s?!.]*$/i,
-      answer: "Hey there! \ud83d\udc4b I'm **StratAI**, SaleStrat's website guide. I can help you find the right service information or contact option.\n\nAre you looking to build a website/online store, or improve one you already have?" },
-    { patterns: /(contact|reach|call|book|audit|hire|talk|meeting|whatsapp|schedule|let's do it|^ok$|okay|yep|yeah)/i,
-      answer: "Happy to help you take the next step.\n\nChoose how you'd like to connect:\n\n<div class='sai-actions'><a href='https://calendly.com/info-salestrat/30min' target='_blank' rel='noopener noreferrer' class='sai-action-btn cal'>Book a conversation</a><a href='https://wa.me/917757075336' target='_blank' rel='noopener noreferrer' class='sai-action-btn wa'>WhatsApp</a></div>" },
+      answer: "Hey there! \ud83d\udc4b StratAI is SaleStrat's website guide, with service information and contact options.\n\nAre you looking to build a website/online store, or improve one you already have?" },
+    { patterns: /(contact|reach|call|book|review|hire|talk|meeting|whatsapp|schedule|^ok$|okay|yep|yeah)/i,
+      answer: "Choose how to take the next step:\n\n<div class='sai-actions'><a href='https://calendly.com/info-salestrat/30min' target='_blank' rel='noopener noreferrer' class='sai-action-btn cal'>Book a conversation</a><a href='https://wa.me/917757075336' target='_blank' rel='noopener noreferrer' class='sai-action-btn wa'>WhatsApp</a></div>" },
     { patterns: /(what do you do|what do you offer|your services|what services|full services|everything you (do|offer))/i,
       answer: "SaleStrat brings together two service areas:\n\n**Design & Build** \u2014 website and online store strategy, design, and development\n**Manage & Grow** \u2014 e-commerce and marketplace support, SEO, paid campaigns, and automation\n\nWhich one sounds closer to what you need?" },
     { patterns: /(ui\/ux|ux design|ui design|redesign|looks outdated|looks old)/i,
@@ -55,13 +55,13 @@
     { patterns: /(shopify|woocommerce|online store|store website|store design|ecommerce|e-commerce|cart|inventory|catalog)/i,
       answer: "SaleStrat can help with Shopify or WooCommerce setup and improvements, catalog organization, checkout experience, and relevant customer follow-up.\n\nThe best starting point depends on your store, current setup, and the specific customer friction you want to address." },
     { patterns: /(website|landing page|funnel|new site|need a site)/i,
-      answer: "SaleStrat designs and builds mobile-friendly websites and online stores with clear structure, useful content, and on-page SEO foundations.\n\nIf you share what the site needs to do and who it serves, I can suggest a suitable starting scope." },
+      answer: "SaleStrat designs and builds mobile-friendly websites and online stores with clear structure, useful content, and on-page SEO foundations.\n\nShare what the site needs to do and who it serves to discuss a suitable starting scope." },
     { patterns: /(price|cost|rate|budget|fee|how much)/i,
       answer: "Pricing depends on the work and its scope.\n\n**Design & Build** is scoped as a project. **Manage & Grow** is scoped around the ongoing support required.\n\nShare what you are looking for through the contact options and SaleStrat can discuss the relevant scope and quote." },
     { patterns: /(guarantee|promise|surety)/i,
       answer: "No specific sales, ranking, or return-on-ad-spend result can be guaranteed. Outcomes depend on factors such as your offer, audience, competition, budget, timing, and operations.\n\nThe work can be scoped clearly, progress communicated, and performance reviewed using agreed measures." },
     { patterns: /(roas|roi|results|case study|proof|portfolio)/i,
-      answer: "The **Case studies** page is a framework for future client-approved examples. I only publish outcomes I can verify and share with permission.\n\nA useful evaluation starts by agreeing what success means and how it will be measured." },
+      answer: "The **Case studies** page is a framework for future client-approved examples. SaleStrat publishes outcomes only when they can be verified and shared with permission.\n\nA useful evaluation starts by agreeing what success means and how it will be measured." },
     { patterns: /\b(seo|search ranking|google search|organic traffic|local seo)\b/i,
       answer: "SEO work can include technical foundations, site structure, useful content, and alignment with the searches your customers make. Local search visibility can also depend on accurate business information and your location.\n\nPriorities and results vary by site and competition; rankings or traffic levels cannot be guaranteed." },
     { patterns: /(salestratxai|artificial intelligence|\bai\b)/i,
@@ -70,19 +70,19 @@
       answer: "Follow-up can be made more consistent with suitable email, CRM, or messaging workflows.\n\nAutomation should fit your tools, consent requirements, and response process; it does not by itself guarantee response times or conversions." },
     { patterns: /(ads|meta|google|facebook|pmax|campaign)/i,
       answer: "Paid campaigns work best when the objective, audience, creative, measurement, and post-click experience are considered together.\n\nSaleStrat can help review and manage suitable Meta and other paid campaigns. Performance depends on the offer, market, budget, and testing; cost reductions are not guaranteed." },
-    { patterns: /(sell online|start selling|launch (a |my )?(store|brand)|new brand|just starting out)/i,
+    { patterns: /(sell online|start selling|launch (a )?(store|brand)|new brand|just starting out)/i,
       answer: "A launch plan often starts with a clear offer and a reliable website or store, then builds discovery and customer follow-up around it. Paid campaigns may make sense when the offer, tracking, and customer journey are ready.\n\nThe sequence should be adapted to your budget, goals, and readiness. Where are you in that process?" },
-    { patterns: /(where are you based|which city|meet in person|in-person meeting|meet up|do you work remotely|do you serve my area|time zone|remote support)/i,
+    { patterns: /(where are you based|which city|meet in person|in-person meeting|meet up|do you work remotely|do you serve this area|time zone|remote support)/i,
       answer: "SaleStrat can discuss remote collaboration and the best way to work together based on your location and project needs. Use the contact options to arrange an initial conversation." },
-    { patterns: /(timeline|launch date|how long|project duration|when can we start)/i,
+    { patterns: /(timeline|launch date|how long|project duration|when to start)/i,
       answer: "Timelines depend on scope, platform, content and assets, access, approvals, and any third-party dependencies.\n\nAfter understanding the work, SaleStrat can outline a realistic schedule and key milestones. Marketing results also take time to evaluate and are not guaranteed by a fixed date." }
   ];
 
   var quickReplies = [
-    { label: "I need a website/store built", msg: "I need a website or online store built." },
-    { label: "I need help growing sales", msg: "I already have a website or store and want to grow sales." },
+    { label: "Build a website/store", msg: "Build a website or online store." },
+    { label: "Improve an existing store", msg: "Improve an existing website or store." },
     { label: "Pricing", msg: "How much do you charge?" },
-    { label: "Let's talk", msg: "Yes, let's talk." }
+    { label: "Start a conversation", msg: "Start a conversation." }
   ];
 
   function getBotReply(userMsg) {
@@ -133,7 +133,7 @@
   }
 
   function buildWaLink(userMsg) {
-    return 'https://wa.me/917757075336?text=' + encodeURIComponent("Hi SaleStrat! I was chatting about: \"" + userMsg + "\". Can we talk?").replace(/'/g, '%27');
+    return 'https://wa.me/917757075336?text=' + encodeURIComponent("Built to be found. Made to be bought. Hello SaleStrat, please follow up about: \"" + userMsg + "\".").replace(/'/g, '%27');
   }
 
   function handleSend(msgText) {
@@ -159,8 +159,8 @@
       notif.style.display = 'none';
       input.focus();
       if (!initialized) {
-        initialized = true;
-        addMsg("\ud83d\udc4b Welcome! I'm **StratAI**, here to point you in the right direction.\n\nDo you need a website or store built, or help growing one that already exists?", 'bot');
+          initialized = true;
+          addMsg("\ud83d\udc4b Welcome! StratAI can point you in the right direction.\n\nDo you need a website or store built, or help growing one that already exists?", 'bot');
         setTimeout(function () { renderQuickReplies(quickReplies); }, 500);
       }
     }
