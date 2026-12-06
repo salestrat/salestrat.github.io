@@ -133,7 +133,7 @@
   }
 
   function buildWaLink(userMsg) {
-    return 'https://wa.me/917757075336?text=' + encodeURIComponent("Built to be found. Made to be bought. Hello SaleStrat, please follow up about: \"" + userMsg + "\".").replace(/'/g, '%27');
+    return 'https://wa.me/917757075336?text=' + encodeURIComponent("Get Found. Get Chosen. Get Growing. Hello SaleStrat, please follow up about: \"" + userMsg + "\".").replace(/'/g, '%27');
   }
 
   function handleSend(msgText) {
